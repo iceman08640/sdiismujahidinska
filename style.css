@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --font-main: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Glassmorphism & Modern Cards */
+.card-custom {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .card-custom {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* Utility to hide scrollbars cleanly */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animasi Bubble / Partikel Bergerak di Footer */
+.footer-bubbles {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.footer-bubble {
+  position: absolute;
+  bottom: -20px;
+  background: rgba(14, 165, 233, 0.2);
+  border-radius: 50%;
+  animation: riseUp 8s infinite ease-in;
+}
+
+.footer-bubble:nth-child(1) {
+  width: 20px;
+  height: 20px;
+  left: 10%;
+  animation-duration: 6s;
+  animation-delay: 0s;
+}
+.footer-bubble:nth-child(2) {
+  width: 35px;
+  height: 35px;
+  left: 30%;
+  animation-duration: 9s;
+  animation-delay: 2s;
+}
+.footer-bubble:nth-child(3) {
+  width: 15px;
+  height: 15px;
+  left: 50%;
+  animation-duration: 5s;
+  animation-delay: 1s;
+}
+.footer-bubble:nth-child(4) {
+  width: 25px;
+  height: 25px;
+  left: 70%;
+  animation-duration: 7s;
+  animation-delay: 3s;
+}
+.footer-bubble:nth-child(5) {
+  width: 30px;
+  height: 30px;
+  left: 90%;
+  animation-duration: 10s;
+  animation-delay: 1.5s;
+}
+
+@keyframes riseUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-250px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Waves Footer Animation */
+.waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  transform: rotate(180deg);
+}
+
+.parallax > use {
+  animation: move-wave 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+  fill: rgba(14, 165, 233, 0.1);
+}
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+  fill: rgba(14, 165, 233, 0.2);
+}
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+  fill: rgba(14, 165, 233, 0.3);
+}
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+  fill: rgba(255, 255, 255, 0.05);
+}
+
+@keyframes move-wave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+/* Scroll to Top Button */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+#scrollTopBtn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Slider Manual / Otomatis Utilities */
+.slide-item {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+.slide-item.active {
+  display: block;
+  opacity: 1;
+}

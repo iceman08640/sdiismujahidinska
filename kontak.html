@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak Kami - SD Mujahidin</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="sdiismujahidin.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: { colors: { brand: { 500: "#0ea5e9", 600: "#0284c7" } } },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 flex flex-col min-h-screen"
+  >
+    <!-- Navbar Statis -->
+    <header class="w-full z-40 card-custom border-b fixed top-0 left-0">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-3">
+          <img
+            src="sdiismujahidin.jpg"
+            alt="Logo SD Mujahidin"
+            class="w-10 h-10 rounded-xl object-cover shadow-lg"
+          />
+          <div class="leading-tight">
+            <span class="block font-bold text-sm tracking-tight"
+              >SD MUJAHIDIN</span
+            >
+            <span class="block text-xs text-sky-500 font-semibold"
+              >International Islamic School</span
+            >
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-brand-500 transition"
+            >Beranda</a
+          >
+          <a href="sambutan.html" class="hover:text-brand-500 transition"
+            >Sambutan</a
+          >
+          <a href="visimisi.html" class="hover:text-brand-500 transition"
+            >Visi & Misi</a
+          >
+          <a href="galeri.html" class="hover:text-brand-500 transition"
+            >Galeri</a
+          >
+          <a href="informasi-ppdb.html" class="hover:text-brand-500 transition"
+            >PPDB</a
+          >
+          <a href="kontak.html" class="text-brand-500 font-semibold">Kontak</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button
+            id="theme-toggle"
+            class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-yellow-400 transition"
+          >
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden card-custom border-b px-6 py-4 space-y-3 text-sm"
+      >
+        <a href="index.html" class="block hover:text-brand-500">Beranda</a>
+        <a href="sambutan.html" class="block hover:text-brand-500">Sambutan</a>
+        <a href="visimisi.html" class="block hover:text-brand-500"
+          >Visi & Misi</a
+        >
+        <a href="galeri.html" class="block hover:text-brand-500">Galeri</a>
+        <a href="informasi-ppdb.html" class="block hover:text-brand-500"
+          >PPDB</a
+        >
+        <a href="kontak.html" class="block text-brand-500 font-semibold"
+          >Kontak</a
+        >
+      </div>
+    </header>
+
+    <!-- Main Content dengan Padding-Top agar tidak tertutup Header Fixed -->
+    <main class="py-16 mt-20 flex-grow relative">
+      <!-- Indikator Loading di Tengah Halaman -->
+      <div
+        id="page-loader"
+        class="flex flex-col items-center justify-center py-28 transition-opacity duration-500"
+      >
+        <div
+          class="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4"
+        ></div>
+        <p
+          class="text-sm font-medium text-slate-500 dark:text-slate-400 animate-pulse"
+        >
+          Memuat halaman kontak...
+        </p>
+      </div>
+
+      <!-- Konten Utama (Awalnya disembunyikan sampai dimuat script) -->
+      <div
+        id="main-content"
+        class="opacity-0 transition-opacity duration-700 hidden"
+      >
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="text-center mb-12" data-aos="fade-up">
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-4">
+              Kontak Kami
+            </h1>
+            <p class="text-slate-500 text-sm">
+              Hubungi kami melalui informasi di bawah atau kunjungi lokasi
+              sekolah.
+            </p>
+          </div>
+
+          <!-- Susunan Vertikal: Informasi Kontak & Sosial Media di Atas, Google Maps di Bawah -->
+          <div class="space-y-8">
+            <!-- Informasi Kontak & Sosial Media -->
+            <div
+              class="card-custom rounded-3xl p-6 sm:p-8 shadow-xl"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Bagian Informasi Kontak & Alamat -->
+                <div>
+                  <h3
+                    class="font-bold text-lg text-sky-500 mb-4 pb-2 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    Informasi Kontak
+                  </h3>
+                  <ul
+                    class="space-y-4 text-sm text-slate-600 dark:text-slate-300"
+                  >
+                    <li class="flex items-start gap-3">
+                      <i class="fa-solid fa-location-dot mt-1 text-sky-500"></i>
+                      Jl Mataram Utara RT 03 RW 10, Banyuanyar, Surakarta, Jawa
+                      Tengah.
+                    </li>
+                    <li class="flex items-center gap-3">
+                      <i class="fa-solid fa-phone text-sky-500"></i> (0271)
+                      1234567
+                    </li>
+                    <li class="flex items-center gap-3">
+                      <i
+                        class="fa-brands fa-whatsapp text-sky-500 text-base"
+                      ></i>
+                      0812-3456-7890
+                    </li>
+                    <li class="flex items-center gap-3">
+                      <i class="fa-solid fa-envelope text-sky-500"></i>
+                      info@sdmujahidin-ska.sch.id
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Bagian Ikuti Sosial Media Kami -->
+                <div>
+                  <h3
+                    class="font-bold text-lg text-sky-500 mb-4 pb-2 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    Sosial Media
+                  </h3>
+                  <p class="text-xs text-slate-500 mb-4">
+                    Ikuti kami untuk pembaruan terbaru.
+                  </p>
+                  <div class="flex flex-wrap gap-3">
+                    <a
+                      href="#"
+                      class="w-10 h-10 rounded-xl card-custom flex items-center justify-center hover:bg-sky-500 hover:text-white transition shadow"
+                      ><i class="fa-brands fa-instagram"></i
+                    ></a>
+                    <a
+                      href="#"
+                      class="w-10 h-10 rounded-xl card-custom flex items-center justify-center hover:bg-sky-500 hover:text-white transition shadow"
+                      ><i class="fa-brands fa-facebook"></i
+                    ></a>
+                    <a
+                      href="#"
+                      class="w-10 h-10 rounded-xl card-custom flex items-center justify-center hover:bg-sky-500 hover:text-white transition shadow"
+                      ><i class="fa-brands fa-tiktok"></i
+                    ></a>
+                    <a
+                      href="#"
+                      class="w-10 h-10 rounded-xl card-custom flex items-center justify-center hover:bg-sky-500 hover:text-white transition shadow"
+                      ><i class="fa-solid fa-at"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Google Maps di Bawah -->
+            <div
+              class="card-custom rounded-3xl p-6 sm:p-8 shadow-xl"
+              data-aos="fade-up"
+              data-aos-delay="300"
+            >
+              <h3 class="font-bold text-lg text-sky-500 mb-4">
+                Lokasi Google Maps
+              </h3>
+              <div
+                class="w-full h-96 rounded-2xl overflow-hidden shadow-inner bg-slate-200 dark:bg-slate-900"
+              >
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.3380956657293!2d110.8077256!3d-7.538056300000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a17004c86d5af%3A0xf85db08004e0b140!2sSD%20Mujahidin%20International%20Islamic%20School!5e0!3m2!1sid!2sid!4v1785515635444!5m2!1sid!2sid"
+                  width="100%"
+                  height="100%"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="card-custom border-t pt-24 pb-8 relative overflow-hidden text-sm"
+    >
+      <div class="footer-bubbles">
+        <span class="footer-bubble"></span><span class="footer-bubble"></span
+        ><span class="footer-bubble"></span><span class="footer-bubble"></span
+        ><span class="footer-bubble"></span>
+      </div>
+      <svg
+        class="waves"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 24 150 28"
+        preserveAspectRatio="none"
+        shape-rendering="auto"
+      >
+        <defs>
+          <path
+            id="gentle-wave"
+            d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+          />
+        </defs>
+        <g class="parallax">
+          <use xlink:href="#gentle-wave" x="48" y="0" />
+          <use xlink:href="#gentle-wave" x="48" y="3" />
+          <use xlink:href="#gentle-wave" x="48" y="5" />
+          <use xlink:href="#gentle-wave" x="48" y="7" />
+        </g>
+      </svg>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <h3 class="font-bold text-base mb-3">
+              SD Mujahidin International Islamic School
+            </h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Good in English, Good in Tahfidz. Your Bright Future Starts Here.
+            </p>
+            <p class="text-xs text-slate-500">NPSN: 70052112</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 text-brand-500">Navigasi Utama</h4>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li>
+                <a href="index.html" class="hover:text-brand-500">Beranda</a>
+              </li>
+              <li>
+                <a href="sambutan.html" class="hover:text-brand-500"
+                  >Sambutan</a
+                >
+              </li>
+              <li>
+                <a href="visimisi.html" class="hover:text-brand-500"
+                  >Visi & Misi</a
+                >
+              </li>
+              <li>
+                <a href="informasi-ppdb.html" class="hover:text-brand-500"
+                  >Informasi PPDB</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 text-brand-500">Sosial Media</h4>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-brands fa-instagram"></i> Instagram</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-brands fa-facebook"></i> Facebook</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-brands fa-tiktok"></i> TikTok</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-solid fa-at"></i> Threads</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 text-brand-500">Kontak Resmi</h4>
+            <ul class="space-y-2 text-xs text-slate-500 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-location-dot mt-0.5 text-brand-500"></i>
+                Jl Mataram Utara RT 03 RW 10, Banyuanyar, Surakarta.
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-phone text-brand-500"></i> (0271) 1234567
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-envelope text-brand-500"></i>
+                info@sdmujahidin-ska.sch.id
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-slate-200 dark:border-slate-800 pt-6 text-center text-xs text-slate-500"
+        >
+          <p>
+            &copy; 2026 SD Mujahidin International Islamic School. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="scrollTopBtn"
+      class="w-12 h-12 rounded-2xl bg-sky-500 text-white shadow-xl flex items-center justify-center hover:bg-sky-600 transition"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

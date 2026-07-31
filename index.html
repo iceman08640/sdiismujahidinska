@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SD Mujahidin International Islamic School - Beranda</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="sdiismujahidin.jpg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: { 500: "#0ea5e9", 600: "#0284c7" },
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100"
+  >
+    <!-- Preloader Halaman -->
+    <div
+      id="page-loader"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900 text-white transition-opacity duration-500"
+    >
+      <div class="text-center">
+        <div
+          class="w-16 h-16 border-4 border-sky-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"
+        ></div>
+        <h2 class="font-bold text-lg tracking-wider">SD MUJAHIDIN</h2>
+      </div>
+    </div>
+
+    <!-- Wrapper Konten Utama (Hidden Awal untuk Efek Loading Smooth) -->
+    <div
+      id="main-content"
+      class="opacity-0 transition-opacity duration-700 hidden"
+    >
+      <!-- Navbar Statis -->
+      <header class="w-full z-40 card-custom border-b">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+        >
+          <a href="index.html" class="flex items-center gap-3">
+            <img
+              src="sdiismujahidin.jpg"
+              alt="Logo SD Mujahidin"
+              class="w-10 h-10 rounded-xl object-cover shadow-lg"
+            />
+            <div class="leading-tight">
+              <span class="block font-bold text-sm tracking-tight"
+                >SD MUJAHIDIN</span
+              >
+              <span class="block text-xs text-sky-500 font-semibold"
+                >International Islamic School</span
+              >
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="text-brand-500 font-semibold"
+              >Beranda</a
+            >
+            <a href="sambutan.html" class="hover:text-brand-500 transition"
+              >Sambutan</a
+            >
+            <a href="visimisi.html" class="hover:text-brand-500 transition"
+              >Visi & Misi</a
+            >
+            <a href="galeri.html" class="hover:text-brand-500 transition"
+              >Galeri</a
+            >
+            <a
+              href="informasi-ppdb.html"
+              class="hover:text-brand-500 transition"
+              >PPDB</a
+            >
+            <a href="kontak.html" class="hover:text-brand-500 transition"
+              >Kontak</a
+            >
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="theme-toggle"
+              class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-yellow-400 transition"
+            >
+              <i class="fa-solid fa-moon dark:hidden"></i>
+              <i class="fa-solid fa-sun hidden dark:inline"></i>
+            </button>
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div
+          id="mobile-menu"
+          class="hidden md:hidden card-custom border-b px-6 py-4 space-y-3 text-sm"
+        >
+          <a href="index.html" class="block text-brand-500 font-semibold"
+            >Beranda</a
+          >
+          <a href="sambutan.html" class="block hover:text-brand-500"
+            >Sambutan</a
+          >
+          <a href="visimisi.html" class="block hover:text-brand-500"
+            >Visi & Misi</a
+          >
+          <a href="galeri.html" class="block hover:text-brand-500">Galeri</a>
+          <a href="informasi-ppdb.html" class="block hover:text-brand-500"
+            >PPDB</a
+          >
+          <a href="kontak.html" class="block hover:text-brand-500">Kontak</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero Section dengan Slider Otomatis (3 Aset Gambar & Zoom on Hover) -->
+        <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div
+            class="card-custom rounded-3xl p-6 sm:p-12 overflow-hidden relative shadow-2xl"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div data-aos="fade-right">
+                <!-- Wrapper dengan tinggi tetap (min-height) mencegah pergeseran layout (CLS) -->
+                <div class="min-h-[32px] mb-6 flex items-center">
+                  <span
+                    id="typing-text"
+                    class="inline-block px-4 py-1.5 rounded-full bg-sky-500/10 text-sky-500 font-bold text-xs uppercase tracking-wider"
+                  ></span>
+                </div>
+                <h1
+                  class="text-3xl sm:text-5xl font-extrabold leading-tight mb-6"
+                >
+                  Membangun Generasi Unggul Berkarakter Islami & Global
+                </h1>
+                <p
+                  class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-8 leading-relaxed"
+                >
+                  SD Mujahidin International Islamic School menggabungkan
+                  kurikulum nasional, nilai-nilai Qurani, serta penguasaan
+                  bahasa internasional secara interaktif.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                  <a
+                    href="informasi-ppdb.html"
+                    class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-lg shadow-sky-500/30 transition"
+                    >Daftar PPDB Sekarang</a
+                  >
+                  <a
+                    href="sambutan.html"
+                    class="px-6 py-3.5 rounded-2xl card-custom hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm transition"
+                    >Sambutan Kepala Sekolah</a
+                  >
+                </div>
+              </div>
+
+              <!-- Slider Otomatis 3 Aset dengan efek Zoom on Hover -->
+              <div data-aos="fade-left" class="relative">
+                <div
+                  id="hero-slider"
+                  class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] group"
+                >
+                  <div
+                    class="slide-item active absolute inset-0 overflow-hidden"
+                  >
+                    <img
+                      src="https://lh3.googleusercontent.com/d/1dQZlcJbbnl7Mf1DnDTKcBL5E97DVhKJy"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      alt="Hero 1"
+                    />
+                  </div>
+                  <div class="slide-item absolute inset-0 overflow-hidden">
+                    <img
+                      src="https://lh3.googleusercontent.com/d/1znKW6rYSMPeaqWmYVq5xpRUyLUyeF6hZ"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      alt="Hero 2"
+                    />
+                  </div>
+                  <div class="slide-item absolute inset-0 overflow-hidden">
+                    <img
+                      src="https://lh3.googleusercontent.com/d/17-0BNDF0D8cJXQv8kX2jN1q80nFIrCNu"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      alt="Hero 3"
+                    />
+                  </div>
+                </div>
+                <!-- Tombol Navigasi Slider -->
+                <button
+                  id="hero-prev"
+                  class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition backdrop-blur-sm z-10"
+                >
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button
+                  id="hero-next"
+                  class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition backdrop-blur-sm z-10"
+                >
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistik Sekolah (Counter) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div
+              class="card-custom p-6 rounded-2xl text-center shadow-lg"
+              data-aos="zoom-in"
+              data-aos-delay="100"
+            >
+              <div
+                class="text-3xl sm:text-4xl font-extrabold text-sky-500 mb-2"
+              >
+                <span class="counter-value" data-target="450">0</span>+
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                Siswa Aktif
+              </p>
+            </div>
+            <div
+              class="card-custom p-6 rounded-2xl text-center shadow-lg"
+              data-aos="zoom-in"
+              data-aos-delay="200"
+            >
+              <div
+                class="text-3xl sm:text-4xl font-extrabold text-sky-500 mb-2"
+              >
+                <span class="counter-value" data-target="35">0</span>+
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                Guru Profesional
+              </p>
+            </div>
+            <div
+              class="card-custom p-6 rounded-2xl text-center shadow-lg"
+              data-aos="zoom-in"
+              data-aos-delay="300"
+            >
+              <div
+                class="text-3xl sm:text-4xl font-extrabold text-sky-500 mb-2"
+              >
+                <span class="counter-value" data-target="15">0</span>+
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                Ekstrakurikuler
+              </p>
+            </div>
+            <div
+              class="card-custom p-6 rounded-2xl text-center shadow-lg"
+              data-aos="zoom-in"
+              data-aos-delay="400"
+            >
+              <div
+                class="text-3xl sm:text-4xl font-extrabold text-sky-500 mb-2"
+              >
+                <span class="counter-value" data-target="25">0</span>+
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                Prestasi Kejuaraan
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FASILITAS SEKOLAH -->
+        <section class="py-20" data-aos="fade-up">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col sm:flex-row justify-between items-end mb-8 gap-4"
+            >
+              <div>
+                <span
+                  class="text-brand-500 font-semibold text-xs uppercase tracking-wider mb-2 block"
+                  >Sarana Prasarana</span
+                >
+                <h2 class="text-3xl font-extrabold">Fasilitas Sekolah</h2>
+              </div>
+              <div class="flex gap-3">
+                <button
+                  id="prev-fasilitas"
+                  class="w-10 h-10 rounded-full card-custom flex items-center justify-center hover:bg-brand-500 hover:text-white transition shadow-sm"
+                >
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button
+                  id="next-fasilitas"
+                  class="w-10 h-10 rounded-full card-custom flex items-center justify-center hover:bg-brand-500 hover:text-white transition shadow-sm"
+                >
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="fasilitas-scroll"
+              class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 hide-scrollbar cursor-grab"
+            >
+              <!-- Card 1 -->
+              <div
+                class="min-w-full sm:min-w-[85%] lg:min-w-[70%] flex flex-col md:flex-row card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div
+                  class="w-full md:w-1/2 h-[250px] md:h-[350px] overflow-hidden bg-slate-200"
+                >
+                  <img
+                    src="https://lh3.googleusercontent.com/d/17-0BNDF0D8cJXQv8kX2jN1q80nFIrCNu"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Fasilitas"
+                  />
+                </div>
+                <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
+                  <h3 class="text-2xl font-bold mb-3">
+                    Gedung Utama & Ruang Kelas Nyaman
+                  </h3>
+                  <p class="text-slate-500 leading-relaxed text-sm">
+                    Fasilitas ruang kelas yang memadai dan modern untuk
+                    mendukung proses belajar mengajar siswa yang efektif serta
+                    interaktif.
+                  </p>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div
+                class="min-w-full sm:min-w-[85%] lg:min-w-[70%] flex flex-col md:flex-row card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div
+                  class="w-full md:w-1/2 h-[250px] md:h-[350px] overflow-hidden bg-slate-200"
+                >
+                  <img
+                    src="https://lh3.googleusercontent.com/d/1nYv_jhLwZH7FYnozz861ueQyomdExNWN"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Fasilitas 2"
+                  />
+                </div>
+                <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
+                  <h3 class="text-2xl font-bold mb-3">
+                    Laboratorium Komputer & Sains
+                  </h3>
+                  <p class="text-slate-500 leading-relaxed text-sm">
+                    Dilengkapi dengan perangkat berteknologi tinggi guna
+                    mencetak siswa yang siap bersaing dalam kemajuan teknologi
+                    dan sains.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KEGIATAN SISWA -->
+        <section
+          class="py-20 bg-slate-50 dark:bg-slate-900/50"
+          data-aos="fade-up"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col sm:flex-row justify-between items-end mb-8 gap-4"
+            >
+              <div>
+                <span
+                  class="text-brand-500 font-semibold text-xs uppercase tracking-wider mb-2 block"
+                  >Aktivitas Siswa</span
+                >
+                <h2 class="text-3xl font-extrabold">
+                  Kegiatan & Pengembangan Diri
+                </h2>
+              </div>
+              <div class="flex gap-3">
+                <button
+                  id="prev-kegiatan"
+                  class="w-10 h-10 rounded-full card-custom flex items-center justify-center hover:bg-brand-500 hover:text-white transition shadow-sm"
+                >
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button
+                  id="next-kegiatan"
+                  class="w-10 h-10 rounded-full card-custom flex items-center justify-center hover:bg-brand-500 hover:text-white transition shadow-sm"
+                >
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="kegiatan-scroll"
+              class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 hide-scrollbar"
+            >
+              <!-- Card 1 -->
+              <div
+                class="min-w-[280px] sm:min-w-[350px] flex flex-col card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div class="w-full h-[220px] overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/d/1ymmdZu3ANcM-5Hmq6_z-AZ4sDMfWm5iC"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Kegiatan"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2">Pramuka & Kepanduan</h3>
+                  <p class="text-slate-500 text-sm">
+                    Membentuk kedisiplinan dan jiwa kepemimpinan.
+                  </p>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div
+                class="min-w-[280px] sm:min-w-[350px] flex flex-col card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div class="w-full h-[220px] overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/d/1mVFiU8Km2ICftTsFyUIfRSSKG6kuCU6T"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Kegiatan"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2">Program Tahfidz</h3>
+                  <p class="text-slate-500 text-sm">
+                    Menanamkan nilai Al-Qur'an sejak dini.
+                  </p>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div
+                class="min-w-[280px] sm:min-w-[350px] flex flex-col card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div class="w-full h-[220px] overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/d/1WdaOpPzEwSf1a1PpHoaslaHvkAyuFjRy"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Kegiatan"
+                  />
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2">English Day</h3>
+                  <p class="text-slate-500 text-sm">
+                    Penerapan bahasa Inggris secara aktif harian.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRESTASI -->
+        <section class="py-20" data-aos="fade-up">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col sm:flex-row justify-between items-end mb-8 gap-4"
+            >
+              <div>
+                <span
+                  class="text-brand-500 font-semibold text-xs uppercase tracking-wider mb-2 block"
+                  >Kebanggaan Sekolah</span
+                >
+                <h2 class="text-3xl font-extrabold">Prestasi Gemilang</h2>
+              </div>
+              <div class="flex gap-3">
+                <button
+                  id="prev-prestasi"
+                  class="w-10 h-10 rounded-full card-custom flex items-center justify-center hover:bg-brand-500 hover:text-white transition shadow-sm"
+                >
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button
+                  id="next-prestasi"
+                  class="w-10 h-10 rounded-full card-custom flex items-center justify-center hover:bg-brand-500 hover:text-white transition shadow-sm"
+                >
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="prestasi-scroll"
+              class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 hide-scrollbar"
+            >
+              <div
+                class="min-w-[280px] sm:min-w-[400px] flex card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div class="w-2/5 h-full overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/d/10JevKNg6ohxCs_MYALvS39Gv9wFsepEO"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Prestasi"
+                  />
+                </div>
+                <div class="w-3/5 p-5 flex flex-col justify-center">
+                  <h3 class="font-bold text-lg mb-1">Juara 1 Lomba Tahfidz</h3>
+                  <p class="text-slate-500 text-xs">
+                    Tingkat Kota Surakarta Tahun 2025.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="min-w-[280px] sm:min-w-[400px] flex card-custom rounded-3xl overflow-hidden snap-center shadow-lg group"
+              >
+                <div class="w-2/5 h-full overflow-hidden">
+                  <img
+                    src="https://lh3.googleusercontent.com/d/1dQZlcJbbnl7Mf1DnDTKcBL5E97DVhKJy"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt="Prestasi"
+                  />
+                </div>
+                <div class="w-3/5 p-5 flex flex-col justify-center">
+                  <h3 class="font-bold text-lg mb-1">
+                    Juara Umum English Spelling
+                  </h3>
+                  <p class="text-slate-500 text-xs">
+                    Kompetisi Pelajar Jawa Tengah.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer
+        class="card-custom border-t pt-24 pb-8 relative overflow-hidden text-sm"
+      >
+        <div class="footer-bubbles">
+          <span class="footer-bubble"></span>
+          <span class="footer-bubble"></span>
+          <span class="footer-bubble"></span>
+          <span class="footer-bubble"></span>
+          <span class="footer-bubble"></span>
+        </div>
+
+        <svg
+          class="waves"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 24 150 28"
+          preserveAspectRatio="none"
+          shape-rendering="auto"
+        >
+          <defs>
+            <path
+              id="gentle-wave"
+              d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+            />
+          </defs>
+          <g class="parallax">
+            <use xlink:href="#gentle-wave" x="48" y="0" />
+            <use xlink:href="#gentle-wave" x="48" y="3" />
+            <use xlink:href="#gentle-wave" x="48" y="5" />
+            <use xlink:href="#gentle-wave" x="48" y="7" />
+          </g>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-8">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h3 class="font-bold text-base mb-3">
+                SD Mujahidin International Islamic School
+              </h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                Good in English, Good in Tahfidz. Your Bright Future Starts
+                Here.
+              </p>
+              <p class="text-xs text-slate-500">NPSN: 70052112</p>
+            </div>
+            <div>
+              <h4 class="font-bold mb-3 text-brand-500">Navigasi Utama</h4>
+              <ul class="space-y-2 text-xs text-slate-500">
+                <li>
+                  <a href="index.html" class="hover:text-brand-500">Beranda</a>
+                </li>
+                <li>
+                  <a href="sambutan.html" class="hover:text-brand-500"
+                    >Sambutan</a
+                  >
+                </li>
+                <li>
+                  <a href="visimisi.html" class="hover:text-brand-500"
+                    >Visi & Misi</a
+                  >
+                </li>
+                <li>
+                  <a href="informasi-ppdb.html" class="hover:text-brand-500"
+                    >Informasi PPDB</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold mb-3 text-brand-500">Sosial Media</h4>
+              <ul class="space-y-2 text-xs text-slate-500">
+                <li>
+                  <a href="#" class="hover:text-brand-500"
+                    ><i class="fa-brands fa-instagram"></i> Instagram</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-brand-500"
+                    ><i class="fa-brands fa-facebook"></i> Facebook</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-brand-500"
+                    ><i class="fa-brands fa-tiktok"></i> TikTok</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-brand-500"
+                    ><i class="fa-solid fa-at"></i> Threads</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold mb-3 text-brand-500">Kontak Resmi</h4>
+              <ul class="space-y-2 text-xs text-slate-500 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-location-dot mt-0.5 text-brand-500"></i>
+                  Jl Mataram Utara RT 03 RW 10, Banyuanyar, Surakarta.
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-phone text-brand-500"></i> (0271)
+                  1234567
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-envelope text-brand-500"></i>
+                  info@sdmujahidin-ska.sch.id
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="border-t border-slate-200 dark:border-slate-800 pt-6 text-center text-xs text-slate-500"
+          >
+            <p>
+              &copy; 2026 SD Mujahidin International Islamic School. All rights
+              reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+
+      <button
+        id="scrollTopBtn"
+        class="w-12 h-12 rounded-2xl bg-sky-500 text-white shadow-xl flex items-center justify-center hover:bg-sky-600 transition"
+      >
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

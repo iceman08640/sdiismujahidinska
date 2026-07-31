@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri & Video - SD Mujahidin</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="sdiismujahidin.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: { colors: { brand: { 500: "#0ea5e9", 600: "#0284c7" } } },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 flex flex-col min-h-screen"
+  >
+    <!-- Navbar Statis -->
+    <header class="w-full z-40 card-custom border-b fixed top-0 left-0">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-3">
+          <img
+            src="sdiismujahidin.jpg"
+            alt="Logo SD Mujahidin"
+            class="w-10 h-10 rounded-xl object-cover shadow-lg"
+          />
+          <div class="leading-tight">
+            <span class="block font-bold text-sm tracking-tight"
+              >SD MUJAHIDIN</span
+            >
+            <span class="block text-xs text-sky-500 font-semibold"
+              >International Islamic School</span
+            >
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-brand-500 transition"
+            >Beranda</a
+          >
+          <a href="sambutan.html" class="hover:text-brand-500 transition"
+            >Sambutan</a
+          >
+          <a href="visimisi.html" class="hover:text-brand-500 transition"
+            >Visi & Misi</a
+          >
+          <a href="galeri.html" class="text-brand-500 font-semibold">Galeri</a>
+          <a href="informasi-ppdb.html" class="hover:text-brand-500 transition"
+            >PPDB</a
+          >
+          <a href="kontak.html" class="hover:text-brand-500 transition"
+            >Kontak</a
+          >
+        </nav>
+        <div class="flex items-center gap-3">
+          <button
+            id="theme-toggle"
+            class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-yellow-400 transition"
+          >
+            <i class="fa-solid fa-moon dark:hidden"></i
+            ><i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden card-custom border-b px-6 py-4 space-y-3 text-sm"
+      >
+        <a href="index.html" class="block hover:text-brand-500">Beranda</a>
+        <a href="sambutan.html" class="block hover:text-brand-500">Sambutan</a>
+        <a href="visimisi.html" class="block hover:text-brand-500"
+          >Visi & Misi</a
+        >
+        <a href="galeri.html" class="block text-brand-500 font-semibold"
+          >Galeri</a
+        >
+        <a href="informasi-ppdb.html" class="block hover:text-brand-500"
+          >PPDB</a
+        >
+        <a href="kontak.html" class="block hover:text-brand-500">Kontak</a>
+      </div>
+    </header>
+
+    <!-- Main Content dengan Padding-Top agar tidak tertutup Header Fixed -->
+    <main class="py-16 mt-20 flex-grow relative">
+      <!-- Indikator Loading di Tengah Halaman -->
+      <div
+        id="page-loader"
+        class="flex flex-col items-center justify-center py-28 transition-opacity duration-500"
+      >
+        <div
+          class="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4"
+        ></div>
+        <p
+          class="text-sm font-medium text-slate-500 dark:text-slate-400 animate-pulse"
+        >
+          Memuat konten galeri...
+        </p>
+      </div>
+
+      <!-- Konten Utama (Awalnya disembunyikan sampai dimuat script) -->
+      <div
+        id="main-content"
+        class="opacity-0 transition-opacity duration-700 hidden"
+      >
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="text-center mb-12" data-aos="fade-up">
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-4">
+              Galeri & Video Kegiatan
+            </h1>
+            <p class="text-slate-500 text-sm">
+              Dokumentasi momen berharga dan aktivitas pembelajaran di sekolah.
+            </p>
+          </div>
+
+          <!-- Slider Galeri dengan Tombol Navigasi di Bawah Aset -->
+          <div
+            class="card-custom rounded-3xl p-6 sm:p-8 shadow-2xl mb-12"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div
+              id="galeri-slider"
+              class="relative rounded-2xl overflow-hidden aspect-[16/9] mb-4 bg-slate-200 dark:bg-slate-900 shadow-lg"
+            >
+              <!-- Slide 1 -->
+              <div
+                class="slide-item active absolute inset-0 transition-opacity duration-500 opacity-100"
+                data-title="Kegiatan Pembelajaran Interaktif di Dalam Kelas"
+                data-desc="Proses kegiatan belajar mengajar dirancang secara modern dan interaktif untuk merangsang daya pikir kritis siswa. Didukung sarana multimedia serta guru profesional yang senantiasa mendampingi perkembangan akademik dan karakter anak didik secara optimal setiap harinya."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/1dQZlcJbbnl7Mf1DnDTKcBL5E97DVhKJy"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 1"
+                />
+              </div>
+              <!-- Slide 2 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Program Tahfidzul Quran Bersama Siswa-Siswi"
+                data-desc="Program unggulan pembiasaan hafalan Al-Quran yang dibimbing langsung oleh tenaga pendidik yang kompeten dan bersanad. Bertujuan menanamkan kecintaan terhadap kitab suci sejak dini dengan metode setoran yang menyenangkan dan mudah dipahami oleh anak."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/1znKW6rYSMPeaqWmYVq5xpRUyLUyeF6hZ"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 2"
+                />
+              </div>
+              <!-- Slide 3 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Kegiatan Ekstrakurikuler dan Pengembangan Bakat"
+                data-desc="Wadah bagi peserta didik untuk menyalurkan potensi, minat, dan bakat di luar jam pelajaran utama. Melalui berbagai pilihan cabang olahraga, kesenian, dan sains, siswa dilatih untuk memiliki jiwa sportivitas, kreativitas, serta rasa percaya diri yang tinggi."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/17-0BNDF0D8cJXQv8kX2jN1q80nFIrCNu"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 3"
+                />
+              </div>
+              <!-- Slide 4 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Aktivitas Luar Ruangan & Outbound Edukatif"
+                data-desc="Kegiatan luar ruangan yang dirancang untuk melatih kerja sama tim, kepemimpinan, serta mendekatkan siswa dengan alam sekitar dalam suasana yang gembira dan edukatif."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/1nYv_jhLwZH7FYnozz861ueQyomdExNWN"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 4"
+                />
+              </div>
+              <!-- Slide 5 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Praktik Ibadah dan Kegiatan Keagamaan"
+                data-desc="Pembentukan karakter religius melalui bimbingan praktik ibadah sehari-hari, sholat berjamaah, serta penanaman adab islami dalam kehidupan sekolah."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/1ymmdZu3ANcM-5Hmq6_z-AZ4sDMfWm5iC"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 5"
+                />
+              </div>
+              <!-- Slide 6 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Fasilitas Laboratorium dan Sarana Pendukung"
+                data-desc="Dukungan sarana prasarana penunjang pembelajaran modern untuk memberikan pengalaman praktek langsung secara aman dan menyenangkan bagi siswa."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/1mVFiU8Km2ICftTsFyUIfRSSKG6kuCU6T"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 6"
+                />
+              </div>
+              <!-- Slide 7 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Pentas Seni & Kreativitas Siswa"
+                data-desc="Ajang unjuk bakat seni, budaya, dan kreativitas siswa dalam rangka membangun rasa percaya diri serta apresiasi terhadap seni dan budaya."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/1WdaOpPzEwSf1a1PpHoaslaHvkAyuFjRy"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 7"
+                />
+              </div>
+              <!-- Slide 8 -->
+              <div
+                class="slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Prestasi & Kebersamaan Keluarga Besar Sekolah"
+                data-desc="Momen kebersamaan dan perayaan prestasi yang diraih oleh siswa-siswi SD Mujahidin sebagai wujud sinergi antara sekolah, guru, dan orang tua."
+              >
+                <img
+                  src="https://lh3.googleusercontent.com/d/10JevKNg6ohxCs_MYALvS39Gv9wFsepEO"
+                  class="w-full h-full object-cover"
+                  alt="Galeri 8"
+                />
+              </div>
+            </div>
+
+            <!-- Tombol Slider Galeri (Persis di bawah gambar) -->
+            <div class="flex justify-center gap-2 mb-6">
+              <button
+                id="prev-slide"
+                class="w-10 h-10 rounded-xl card-custom hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition shadow"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button
+                id="next-slide"
+                class="w-10 h-10 rounded-xl card-custom hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition shadow"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <h3
+                id="galeri-title-text"
+                class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white transition-opacity duration-300"
+              >
+                Kegiatan Pembelajaran Interaktif di Dalam Kelas
+              </h3>
+              <p
+                id="galeri-sub-text"
+                class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed transition-opacity duration-300"
+              >
+                Proses kegiatan belajar mengajar dirancang secara modern dan
+                interaktif untuk merangsang daya pikir kritis siswa. Didukung
+                sarana multimedia serta guru profesional yang senantiasa
+                mendampingi perkembangan akademik dan karakter anak didik secara
+                optimal setiap harinya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slider Video Profil & Kegiatan -->
+          <div
+            class="card-custom rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <h3 class="font-bold text-xl flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-video text-sky-500"></i> Video Profil &
+              Kegiatan Sekolah
+            </h3>
+
+            <div
+              id="video-slider"
+              class="relative rounded-2xl overflow-hidden aspect-video mb-4 bg-slate-900 shadow-lg"
+            >
+              <!-- Video Slide 1 -->
+              <div
+                class="video-slide-item active absolute inset-0 transition-opacity duration-500 opacity-100"
+                data-title="Profil Resmi SD Mujahidin International Islamic School"
+                data-desc="Video pengenalan profil sekolah, fasilitas unggulan, serta metode pembelajaran interaktif berstandar internasional yang memadukan ilmu pengetahuan umum dan nilai-nilai keislaman."
+              >
+                <iframe
+                  src="https://drive.google.com/file/d/1Q5hsazdkQeC2pkra_NvM0wb5gh5KoiRl/preview"
+                  class="w-full h-full object-cover"
+                  allow="autoplay"
+                  style="border: none"
+                ></iframe>
+              </div>
+              <!-- Video Slide 2 -->
+              <div
+                class="video-slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Aktivitas Pembelajaran & Ekstrakurikuler Siswa"
+                data-desc="Dokumentasi keseruan kegiatan harian peserta didik, mulai dari aktivitas kelas, kegiatan literasi, hingga pengembangan bakat melalui ekstrakurikuler pilihan."
+              >
+                <iframe
+                  src="https://drive.google.com/file/d/1jlIKRbkFbHnGYRUaI1xdsfLWQXh98xYE/preview"
+                  class="w-full h-full object-cover"
+                  allow="autoplay"
+                  style="border: none"
+                ></iframe>
+              </div>
+              <!-- Video Slide 3 -->
+              <div
+                class="video-slide-item absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none"
+                data-title="Program Unggulan Tahfidz & Pembentukan Karakter"
+                data-desc="Sesi khusus penayangan program pembiasaan tahfidz Quran serta pembinaan akhlak mulia sebagai landasan utama dalam mencetak generasi yang cerdas dan religius."
+              >
+                <iframe
+                  src="https://drive.google.com/file/d/16j_XaZ7GxZpyYAl9ReQdQns7CMPGeiDx/preview"
+                  class="w-full h-full object-cover"
+                  allow="autoplay"
+                  style="border: none"
+                ></iframe>
+              </div>
+            </div>
+
+            <!-- Tombol Slider Video (Persis di bawah video) -->
+            <div class="flex justify-center gap-2 mb-6">
+              <button
+                id="prev-video-slide"
+                class="w-10 h-10 rounded-xl card-custom hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition shadow"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button
+                id="next-video-slide"
+                class="w-10 h-10 rounded-xl card-custom hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition shadow"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <h4
+                id="video-title-text"
+                class="text-base sm:text-lg font-bold text-slate-800 dark:text-white transition-opacity duration-300"
+              >
+                Profil Resmi SD Mujahidin International Islamic School
+              </h4>
+              <p
+                id="video-sub-text"
+                class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed transition-opacity duration-300"
+              >
+                Video pengenalan profil sekolah, fasilitas unggulan, serta
+                metode pembelajaran interaktif berstandar internasional yang
+                memadukan ilmu pengetahuan umum dan nilai-nilai keislaman.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="card-custom border-t pt-24 pb-8 relative overflow-hidden text-sm"
+    >
+      <div class="footer-bubbles">
+        <span class="footer-bubble"></span><span class="footer-bubble"></span
+        ><span class="footer-bubble"></span><span class="footer-bubble"></span
+        ><span class="footer-bubble"></span>
+      </div>
+      <svg
+        class="waves"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 24 150 28"
+        preserveAspectRatio="none"
+        shape-rendering="auto"
+      >
+        <defs>
+          <path
+            id="gentle-wave"
+            d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+          />
+        </defs>
+        <g class="parallax">
+          <use xlink:href="#gentle-wave" x="48" y="0" />
+          <use xlink:href="#gentle-wave" x="48" y="3" />
+          <use xlink:href="#gentle-wave" x="48" y="5" />
+          <use xlink:href="#gentle-wave" x="48" y="7" />
+        </g>
+      </svg>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <h3 class="font-bold text-base mb-3">
+              SD Mujahidin International Islamic School
+            </h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Good in English, Good in Tahfidz. Your Bright Future Starts Here.
+            </p>
+            <p class="text-xs text-slate-500">NPSN: 70052112</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 text-brand-500">Navigasi Utama</h4>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li>
+                <a href="index.html" class="hover:text-brand-500">Beranda</a>
+              </li>
+              <li>
+                <a href="sambutan.html" class="hover:text-brand-500"
+                  >Sambutan</a
+                >
+              </li>
+              <li>
+                <a href="visimisi.html" class="hover:text-brand-500"
+                  >Visi & Misi</a
+                >
+              </li>
+              <li>
+                <a href="informasi-ppdb.html" class="hover:text-brand-500"
+                  >Informasi PPDB</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 text-brand-500">Sosial Media</h4>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-brands fa-instagram"></i> Instagram</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-brands fa-facebook"></i> Facebook</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-brands fa-tiktok"></i> TikTok</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-500"
+                  ><i class="fa-solid fa-at"></i> Threads</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3 text-brand-500">Kontak Resmi</h4>
+            <ul class="space-y-2 text-xs text-slate-500 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-location-dot mt-0.5 text-brand-500"></i>
+                Jl Mataram Utara RT 03 RW 10, Banyuanyar, Surakarta.
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-phone text-brand-500"></i> (0271) 1234567
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-envelope text-brand-500"></i>
+                info@sdmujahidin-ska.sch.id
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-slate-200 dark:border-slate-800 pt-6 text-center text-xs text-slate-500"
+        >
+          <p>
+            &copy; 2026 SD Mujahidin International Islamic School. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="scrollTopBtn"
+      class="w-12 h-12 rounded-2xl bg-sky-500 text-white shadow-xl flex items-center justify-center hover:bg-sky-600 transition"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
