@@ -132,13 +132,15 @@ if (scrollTopBtn) {
   });
 }
 
-// Setup Manual & Otomatis Slider Hero
+// Setup Manual & Otomatis Slider Hero / Umum dengan dukungan ubah teks deskripsi opsional
 function setupAutoSlider(
   sliderId,
   prevBtnId,
   nextBtnId,
   itemClass = ".slide-item",
   intervalTime = 4000,
+  titleTextId = null,
+  subTextId = null,
 ) {
   const sliderContainer = document.getElementById(sliderId);
   if (!sliderContainer) return;
@@ -147,13 +149,42 @@ function setupAutoSlider(
   let currentIdx = 0;
   let slideInterval;
 
+  const titleEl = titleTextId ? document.getElementById(titleTextId) : null;
+  const subEl = subTextId ? document.getElementById(subTextId) : null;
+
   function updateSlide(idx) {
     slides.forEach((slide, i) => {
       slide.classList.remove("active");
+      slide.style.opacity = "0";
+      slide.style.pointerEvents = "none";
       if (i === idx) {
         slide.classList.add("active");
+        slide.style.opacity = "1";
+        slide.style.pointerEvents = "auto";
       }
     });
+
+    // Perbarui teks judul dan deskripsi jika elemen tersedia
+    const activeSlide = slides[idx];
+    if (activeSlide) {
+      const newTitle = activeSlide.getAttribute("data-title");
+      const newDesc = activeSlide.getAttribute("data-desc");
+
+      if (titleEl && newTitle) {
+        titleEl.style.opacity = "0";
+        setTimeout(() => {
+          titleEl.textContent = newTitle;
+          titleEl.style.opacity = "1";
+        }, 150);
+      }
+      if (subEl && newDesc) {
+        subEl.style.opacity = "0";
+        setTimeout(() => {
+          subEl.textContent = newDesc;
+          subEl.style.opacity = "1";
+        }, 150);
+      }
+    }
   }
 
   function nextSlide() {
@@ -184,20 +215,27 @@ function setupAutoSlider(
   }
 
   function startInterval() {
-    slideInterval = setInterval(nextSlide, intervalTime);
+    if (intervalTime > 0) {
+      slideInterval = setInterval(nextSlide, intervalTime);
+    }
   }
 
   function resetInterval() {
-    clearInterval(slideInterval);
-    startInterval();
+    if (intervalTime > 0) {
+      clearInterval(slideInterval);
+      startInterval();
+    }
   }
 
-  // Pause saat hover agar user bisa melihat gambar dengan detail zoom
-  sliderContainer.addEventListener("mouseenter", () =>
-    clearInterval(slideInterval),
-  );
-  sliderContainer.addEventListener("mouseleave", () => startInterval());
+  // Pause saat hover agar user bisa melihat detail
+  sliderContainer.addEventListener("mouseenter", () => {
+    if (intervalTime > 0) clearInterval(slideInterval);
+  });
+  sliderContainer.addEventListener("mouseleave", () => {
+    if (intervalTime > 0) startInterval();
+  });
 
+  updateSlide(currentIdx);
   startInterval();
 }
 
@@ -226,8 +264,30 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typingElement) setTimeout(typeWelcomeEffect, 400);
   counters.forEach((c) => countObserver.observe(c));
 
-  // Inisialisasi Slider Hero Otomatis 3 Aset
+  // Inisialisasi Slider Hero Otomatis (index.html)
   setupAutoSlider("hero-slider", "hero-prev", "hero-next", ".slide-item", 4500);
+
+  // Inisialisasi Slider Galeri Foto (galeri.html) - Interval 5 detik / manual
+  setupAutoSlider(
+    "galeri-slider",
+    "prev-slide",
+    "next-slide",
+    ".slide-item",
+    5000,
+    "galeri-title-text",
+    "galeri-sub-text",
+  );
+
+  // Inisialisasi Slider Video Profil (galeri.html) - Manual (interval 0 agar tidak auto-slide saat diputar)
+  setupAutoSlider(
+    "video-slider",
+    "prev-video-slide",
+    "next-video-slide",
+    ".video-slide-item",
+    0,
+    "video-title-text",
+    "video-sub-text",
+  );
 
   // Inisialisasi Carousel Horizontal Section
   setupHorizontalCarousel(
