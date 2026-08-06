@@ -3,191 +3,469 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Informasi PPDB - SD Mujahidin</title>
+    <title>Informasi PPDB 2026/2027 - SD Mujahidin Surakarta</title>
+    <meta name="description" content="Alur pendaftaran, brosur resmi, dan kontak sekretariat PPDB SD Mujahidin International Islamic School Surakarta tahun ajaran 2026/2027." />
+    <meta name="theme-color" content="#0B1F3F" />
+
+    <!-- Canonical & Open Graph — ganti domain bila alamat resmi berbeda -->
+    <link rel="canonical" href="https://sdmujahidin-ska.sch.id/informasi-ppdb.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="SD Mujahidin International Islamic School" />
+    <meta property="og:title" content="Informasi PPDB 2026/2027" />
+    <meta property="og:description" content="Alur pendaftaran, brosur resmi, dan kontak sekretariat PPDB SD Mujahidin International Islamic School Surakarta." />
+    <meta property="og:url" content="https://sdmujahidin-ska.sch.id/informasi-ppdb.html" />
+    <meta property="og:image" content="https://sdmujahidin-ska.sch.id/sdiismujahidin.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Informasi PPDB 2026/2027" />
+    <meta name="twitter:description" content="Alur pendaftaran, brosur resmi, dan kontak sekretariat PPDB SD Mujahidin International Islamic School Surakarta." />
+    <meta name="twitter:image" content="https://sdmujahidin-ska.sch.id/sdiismujahidin.jpg" />
+
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="sdiismujahidin.ico" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="sdiismujahidin.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="sdiismujahidin.jpg" />
+
+    <!-- Tema diterapkan sebelum halaman dirender agar tidak berkedip -->
     <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (
+            t === "dark" ||
+            (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    />
+
+    <!-- Tailwind Play CDN, versi dikunci agar tampilan tidak berubah sendiri -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      // Palet diturunkan dari lencana sekolah: bidang navy + bintang emas.
       tailwind.config = {
         darkMode: "class",
         theme: {
-          extend: { colors: { brand: { 500: "#0ea5e9", 600: "#0284c7" } } },
+          extend: {
+            colors: {
+              navy: {
+                500: "#2A4C8F",
+                700: "#16326B",
+                900: "#0B1F3F",
+                950: "#071429",
+              },
+              gold: { 300: "#E3CB8C", 500: "#C8A24A", 600: "#A8862F" },
+              paper: "#FBFAF7",
+              ink: "#14181F",
+            },
+            fontFamily: {
+              sans: [
+                '"Plus Jakarta Sans"',
+                "ui-sans-serif",
+                "system-ui",
+                "sans-serif",
+              ],
+              display: ["Fraunces", "ui-serif", "Georgia", "serif"],
+              arabic: ["Amiri", "ui-serif", "serif"],
+            },
+          },
         },
       };
     </script>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+      integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Tanpa JavaScript, konten tetap harus terbaca penuh -->
+    <noscript>
+      <style>
+        #page-loader {
+          display: none !important;
+        }
+        #main-content {
+          opacity: 1 !important;
+          animation: none !important;
+        }
+        [data-aos] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
-  <body
-    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 flex flex-col min-h-screen"
-  >
-    <!-- Navbar Statis -->
-    <header class="w-full z-40 card-custom border-b fixed top-0 left-0">
+  <body class="flex flex-col min-h-screen">
+    <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
+
+    <!-- Preloader Halaman -->
+    <div
+      id="page-loader"
+      role="status"
+      aria-live="polite"
+      class="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-navy-950 text-paper"
+    >
+      <img
+        src="sdiismujahidin.jpg"
+        alt=""
+        width="56"
+        height="56"
+        class="w-14 h-14 rounded-xl mb-6 opacity-90"
+      />
       <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+        class="w-10 h-10 border-2 border-gold-500 border-t-transparent rounded-full animate-spin mb-5"
+        aria-hidden="true"
+      ></div>
+      <p class="font-display text-base tracking-wide">SD Mujahidin</p>
+      <p class="text-xs text-paper/60 mt-1">Memuat informasi PPDB…</p>
+    </div>
+
+    <!-- Navbar -->
+    <header class="w-full z-40 nav-blur fixed top-0 left-0">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
       >
-        <a href="index.html" class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-3 shrink-0">
           <img
             src="sdiismujahidin.jpg"
-            alt="Logo SD Mujahidin"
-            class="w-10 h-10 rounded-xl object-cover shadow-lg"
+            alt="Logo SD Mujahidin International Islamic School"
+            width="40"
+            height="40"
+            decoding="async"
+            class="w-10 h-10 rounded-lg object-cover"
           />
-          <div class="leading-tight">
-            <span class="block font-bold text-sm tracking-tight"
-              >SD MUJAHIDIN</span
+          <span class="leading-tight">
+            <span
+              class="block font-display font-semibold text-[15px] tracking-tight text-navy-900 dark:text-paper"
+              >SD Mujahidin</span
             >
-            <span class="block text-xs text-sky-500 font-semibold"
+            <span
+              class="block text-[10px] uppercase tracking-[0.18em] font-semibold text-gold-600 dark:text-gold-300"
               >International Islamic School</span
             >
-          </div>
+          </span>
         </a>
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-          <a href="index.html" class="hover:text-brand-500 transition"
+
+        <nav
+          aria-label="Navigasi utama"
+          class="hidden lg:flex items-center gap-7 text-sm"
+        >
+          <a
+            href="index.html"
+            class="text-ink/70 dark:text-paper/70 hover:text-navy-700 dark:hover:text-gold-300 transition"
             >Beranda</a
           >
-          <a href="sambutan.html" class="hover:text-brand-500 transition"
+          <a
+            href="sambutan.html"
+            class="text-ink/70 dark:text-paper/70 hover:text-navy-700 dark:hover:text-gold-300 transition"
             >Sambutan</a
           >
-          <a href="visimisi.html" class="hover:text-brand-500 transition"
-            >Visi & Misi</a
+          <a
+            href="visimisi.html"
+            class="text-ink/70 dark:text-paper/70 hover:text-navy-700 dark:hover:text-gold-300 transition"
+            >Visi &amp; Misi</a
           >
-          <a href="galeri.html" class="hover:text-brand-500 transition"
+          <a
+            href="galeri.html"
+            class="text-ink/70 dark:text-paper/70 hover:text-navy-700 dark:hover:text-gold-300 transition"
             >Galeri</a
           >
-          <a href="informasi-ppdb.html" class="text-brand-500 font-semibold"
-            >PPDB</a
-          >
-          <a href="kontak.html" class="hover:text-brand-500 transition"
+          <a
+            href="kontak.html"
+            class="text-ink/70 dark:text-paper/70 hover:text-navy-700 dark:hover:text-gold-300 transition"
             >Kontak</a
           >
         </nav>
-        <div class="flex items-center gap-3">
+
+        <div class="flex items-center gap-2">
+          <a href="informasi-ppdb.html" class="hidden sm:inline-flex px-4 py-2.5 rounded-lg bg-navy-700 hover:bg-navy-900 text-paper text-sm font-semibold transition"
+            >Daftar PPDB</a
+          >
           <button
             id="theme-toggle"
-            class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-yellow-400 transition"
+            type="button"
+            aria-label="Ubah ke mode gelap"
+            title="Ubah ke mode gelap"
+            aria-pressed="false"
+            class="p-2.5 rounded-lg border border-ink/10 dark:border-white/15 text-navy-700 dark:text-gold-300 hover:bg-ink/5 dark:hover:bg-white/10 transition"
           >
-            <i class="fa-solid fa-moon dark:hidden"></i
-            ><i class="fa-solid fa-sun hidden dark:inline"></i>
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:inline" aria-hidden="true"></i>
           </button>
           <button
             id="mobile-menu-btn"
-            class="md:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="lg:hidden p-2.5 rounded-lg border border-ink/10 dark:border-white/15 text-navy-700 dark:text-paper"
           >
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
           </button>
         </div>
       </div>
-      <div
+
+      <!-- Menu Mobile -->
+      <nav
         id="mobile-menu"
-        class="hidden md:hidden card-custom border-b px-6 py-4 space-y-3 text-sm"
+        aria-label="Navigasi utama (mobile)"
+        class="hidden lg:hidden nav-blur px-6 py-5 space-y-4 text-sm border-t border-ink/5 dark:border-white/10"
       >
-        <a href="index.html" class="block hover:text-brand-500">Beranda</a>
-        <a href="sambutan.html" class="block hover:text-brand-500">Sambutan</a>
-        <a href="visimisi.html" class="block hover:text-brand-500"
-          >Visi & Misi</a
+        <a href="index.html" class="block text-ink/70 dark:text-paper/70"
+          >Beranda</a
         >
-        <a href="galeri.html" class="block hover:text-brand-500">Galeri</a>
-        <a href="informasi-ppdb.html" class="block text-brand-500 font-semibold"
-          >PPDB</a
+        <a href="sambutan.html" class="block text-ink/70 dark:text-paper/70"
+          >Sambutan</a
         >
-        <a href="kontak.html" class="block hover:text-brand-500">Kontak</a>
-      </div>
+        <a href="visimisi.html" class="block text-ink/70 dark:text-paper/70"
+          >Visi &amp; Misi</a
+        >
+        <a href="galeri.html" class="block text-ink/70 dark:text-paper/70"
+          >Galeri</a
+        >
+        <a
+          href="informasi-ppdb.html"
+          aria-current="page"
+          class="block font-semibold text-navy-700 dark:text-gold-300"
+          >Informasi PPDB</a
+        >
+        <a href="kontak.html" class="block text-ink/70 dark:text-paper/70"
+          >Kontak</a
+        >
+      </nav>
     </header>
 
-    <!-- Main Content dengan Padding-Top agar tidak tertutup Header Fixed -->
-    <main class="py-16 mt-20 flex-grow relative">
-      <!-- Indikator Loading di Tengah Halaman -->
-      <div
-        id="page-loader"
-        class="flex flex-col items-center justify-center py-28 transition-opacity duration-500"
-      >
-        <div
-          class="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4"
-        ></div>
-        <p
-          class="text-sm font-medium text-slate-500 dark:text-slate-400 animate-pulse"
-        >
-          Memuat informasi PPDB...
-        </p>
-      </div>
+    <main id="konten-utama" class="flex-grow">
+      <div id="main-content">
 
-      <!-- Konten Utama (Awalnya disembunyikan sampai dimuat script) -->
-      <div
-        id="main-content"
-        class="opacity-0 transition-opacity duration-700 hidden"
-      >
-        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div class="text-center mb-12" data-aos="fade-up">
-            <h1 class="text-3xl sm:text-4xl font-extrabold mb-4">
+        <!-- Kepala halaman -->
+        <section class="bg-navy-900 text-paper motif-kawung">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-16">
+            <nav aria-label="Remah roti" class="mb-7">
+              <ol class="flex items-center gap-2 text-[11px] text-paper/55">
+                <li><a href="index.html" class="hover:text-gold-300">Beranda</a></li>
+                <li aria-hidden="true">/</li>
+                <li class="text-paper/80">Informasi PPDB</li>
+              </ol>
+            </nav>
+            <p
+              class="text-xs uppercase tracking-[0.22em] font-semibold text-gold-300 mb-4"
+            >
+              Penerimaan Peserta Didik Baru
+            </p>
+            <h1
+              class="font-display text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl"
+            >
               Informasi PPDB 2026/2027
             </h1>
-            <p class="text-slate-500 text-sm">
-              Pendaftaran Peserta Didik Baru SD Mujahidin International Islamic
-              School.
+            <span class="rule-gold mt-7"></span>
+            <p class="mt-7 max-w-xl text-sm text-paper/75 leading-relaxed">
+              Alur pendaftaran, brosur resmi, dan kontak sekretariat untuk berkonsultasi.
             </p>
           </div>
+        </section>
 
-          <!-- Alamat Sekolah di Halaman PPDB -->
-          <div
-            class="card-custom rounded-3xl p-6 sm:p-8 shadow-xl mb-8 flex flex-col sm:flex-row items-center justify-between gap-6"
-            data-aos="fade-up"
-            data-aos-delay="100"
-          >
-            <div class="flex items-start gap-4">
-              <div
-                class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center shrink-0 text-xl"
+        <!-- ============================================================
+             PENTING — alur di bawah ini masih KERANGKA UMUM, bukan alur
+             resmi sekolah. Wajib disesuaikan dengan ketentuan PPDB yang
+             berlaku (jumlah gelombang, tanggal, biaya, syarat dokumen)
+             sebelum situs dipublikasikan.
+             ============================================================ -->
+        <section class="py-20" aria-labelledby="judul-alur">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12" data-aos="fade-up">
+              <p
+                class="text-xs uppercase tracking-[0.22em] font-semibold text-gold-600 dark:text-gold-300 mb-3"
               >
-                <i class="fa-solid fa-school"></i>
+                Langkah Pendaftaran
+              </p>
+              <h2
+                id="judul-alur"
+                class="font-display text-3xl sm:text-4xl font-semibold tracking-tight"
+              >
+                Alur PPDB
+              </h2>
+              <span class="rule-gold mt-6"></span>
+            </div>
+
+            <ol data-aos="fade-up">
+              <li class="flex gap-5">
+                <div class="flex flex-col items-center shrink-0">
+                  <span
+                    aria-hidden="true"
+                    class="w-11 h-11 rounded-lg bg-navy-700 text-paper font-display text-lg font-semibold flex items-center justify-center"
+                    >1</span
+                  >
+                  <span class="flex-1 w-px bg-ink/20 dark:bg-white/25 mt-3" aria-hidden="true"></span>
+                </div>
+                <div class="pb-9">
+                  <h3 class="font-display text-xl font-semibold mb-2">Konsultasi &amp; Informasi</h3>
+                  <p class="text-sm text-ink/70 dark:text-paper/70 leading-relaxed max-w-xl">
+                    Hubungi sekretariat PPDB atau WhatsApp sekolah untuk mendapatkan penjelasan mengenai program, fasilitas, dan pembiayaan.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-5">
+                <div class="flex flex-col items-center shrink-0">
+                  <span
+                    aria-hidden="true"
+                    class="w-11 h-11 rounded-lg bg-navy-700 text-paper font-display text-lg font-semibold flex items-center justify-center"
+                    >2</span
+                  >
+                  <span class="flex-1 w-px bg-ink/20 dark:bg-white/25 mt-3" aria-hidden="true"></span>
+                </div>
+                <div class="pb-9">
+                  <h3 class="font-display text-xl font-semibold mb-2">Pengambilan Formulir</h3>
+                  <p class="text-sm text-ink/70 dark:text-paper/70 leading-relaxed max-w-xl">
+                    Formulir pendaftaran diambil di sekretariat sekolah pada jam kerja, atau diunduh bersama brosur resmi di halaman ini.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-5">
+                <div class="flex flex-col items-center shrink-0">
+                  <span
+                    aria-hidden="true"
+                    class="w-11 h-11 rounded-lg bg-navy-700 text-paper font-display text-lg font-semibold flex items-center justify-center"
+                    >3</span
+                  >
+                  <span class="flex-1 w-px bg-ink/20 dark:bg-white/25 mt-3" aria-hidden="true"></span>
+                </div>
+                <div class="pb-9">
+                  <h3 class="font-display text-xl font-semibold mb-2">Pengembalian Berkas</h3>
+                  <p class="text-sm text-ink/70 dark:text-paper/70 leading-relaxed max-w-xl">
+                    Kembalikan formulir yang telah diisi beserta dokumen persyaratan ke sekretariat sekolah.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-5">
+                <div class="flex flex-col items-center shrink-0">
+                  <span
+                    aria-hidden="true"
+                    class="w-11 h-11 rounded-lg bg-navy-700 text-paper font-display text-lg font-semibold flex items-center justify-center"
+                    >4</span
+                  >
+                  <span class="flex-1 w-px bg-ink/20 dark:bg-white/25 mt-3" aria-hidden="true"></span>
+                </div>
+                <div class="pb-9">
+                  <h3 class="font-display text-xl font-semibold mb-2">Observasi Calon Siswa</h3>
+                  <p class="text-sm text-ink/70 dark:text-paper/70 leading-relaxed max-w-xl">
+                    Sesi perkenalan dan observasi kesiapan belajar bersama guru, dilaksanakan dalam suasana yang menyenangkan bagi anak.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-5">
+                <div class="flex flex-col items-center shrink-0">
+                  <span
+                    aria-hidden="true"
+                    class="w-11 h-11 rounded-lg bg-navy-700 text-paper font-display text-lg font-semibold flex items-center justify-center"
+                    >5</span
+                  >
+                </div>
+                <div class="pb-9">
+                  <h3 class="font-display text-xl font-semibold mb-2">Pengumuman &amp; Daftar Ulang</h3>
+                  <p class="text-sm text-ink/70 dark:text-paper/70 leading-relaxed max-w-xl">
+                    Hasil seleksi diumumkan oleh sekolah, dilanjutkan dengan proses daftar ulang bagi calon siswa yang diterima.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="py-20 bg-ink/[0.03] dark:bg-navy-900/40" aria-labelledby="judul-brosur">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10" data-aos="fade-up">
+              <p
+                class="text-xs uppercase tracking-[0.22em] font-semibold text-gold-600 dark:text-gold-300 mb-3"
+              >
+                Dokumen Resmi
+              </p>
+              <h2
+                id="judul-brosur"
+                class="font-display text-3xl sm:text-4xl font-semibold tracking-tight"
+              >
+                Brosur PPDB
+              </h2>
+              <span class="rule-gold mt-6"></span>
+            </div>
+
+            <div class="surface rounded-2xl p-4 sm:p-6" data-aos="fade-up">
+              <div
+                class="w-full h-[560px] rounded-xl overflow-hidden bg-ink/5 dark:bg-navy-950 mb-6"
+              >
+                <iframe
+                  title="Pratinjau brosur resmi PPDB SD Mujahidin (PDF)"
+                  src="https://drive.google.com/file/d/1AkxpM4v0GPjz17PM7KmC7idLxqVXAcUH/preview"
+                  width="100%"
+                  height="100%"
+                  style="border: none"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
               </div>
+              <a
+                href="https://drive.google.com/uc?export=download&amp;id=1AkxpM4v0GPjz17PM7KmC7idLxqVXAcUH"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-navy-700 hover:bg-navy-900 text-paper font-semibold text-sm transition"
+              >
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Unduh brosur resmi (PDF)
+                <span class="sr-only">(membuka tab baru)</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-20" aria-labelledby="judul-sekretariat">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="surface rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-8"
+              data-aos="fade-up"
+            >
               <div>
-                <h3 class="font-bold text-base mb-1">
-                  Lokasi Sekretariat PPDB
-                </h3>
-                <p
-                  class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"
+                <h2
+                  id="judul-sekretariat"
+                  class="font-display text-xl font-semibold mb-3"
                 >
+                  Sekretariat PPDB
+                </h2>
+                <p class="text-sm text-ink/70 dark:text-paper/70 leading-relaxed max-w-md">
                   Jl Mataram Utara RT 03 RW 10, Banyuanyar, Surakarta, Jawa
-                  Tengah.
+                  Tengah. Silakan datang pada jam kerja atau hubungi kami lebih
+                  dulu.
                 </p>
               </div>
-            </div>
-            <a
-              href="https://wa.me/6280000000000?text=Halo%20Admin,%20saya%20ingin%20mendapatkan%20informasi%20lengkap%20PPDB%20SD%20Mujahidin"
-              target="_blank"
-              class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/30 transition shrink-0"
-            >
-              <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Konsultasi
-            </a>
-          </div>
-
-          <!-- Brosur Embed PDF Google Drive Baru & Tombol Download -->
-          <div
-            class="card-custom p-4 sm:p-6 rounded-3xl shadow-2xl mb-8"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <div
-              class="w-full h-[600px] rounded-2xl overflow-hidden relative bg-slate-100 dark:bg-slate-900 shadow-inner mb-6"
-            >
-              <iframe
-                src="https://drive.google.com/file/d/1AkxpM4v0GPjz17PM7KmC7idLxqVXAcUH/preview"
-                width="100%"
-                height="100%"
-                style="border: none"
-              ></iframe>
-            </div>
-            <div class="text-center">
+              <!-- TODO: ganti nomor WhatsApp dengan nomor resmi sekolah -->
               <a
-                href="https://drive.google.com/uc?export=download&id=1AkxpM4v0GPjz17PM7KmC7idLxqVXAcUH"
+                href="https://wa.me/6280000000000?text=Halo%20Admin,%20saya%20ingin%20mendapatkan%20informasi%20lengkap%20PPDB%20SD%20Mujahidin"
                 target="_blank"
-                class="px-8 py-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold inline-flex items-center gap-3 shadow-xl shadow-sky-500/30 transition text-sm sm:text-base"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-navy-700 hover:bg-navy-900 text-paper font-semibold text-sm transition shrink-0"
               >
-                <i class="fa-solid fa-download"></i> Download Brosur Resmi PPDB
-                (PDF)
+                <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+                Konsultasi WhatsApp
+                <span class="sr-only">(membuka tab baru)</span>
               </a>
             </div>
           </div>
@@ -196,130 +474,159 @@
     </main>
 
     <!-- FOOTER -->
-    <footer
-      class="card-custom border-t pt-24 pb-8 relative overflow-hidden text-sm"
-    >
-      <div class="footer-bubbles">
-        <span class="footer-bubble"></span><span class="footer-bubble"></span
-        ><span class="footer-bubble"></span><span class="footer-bubble"></span
-        ><span class="footer-bubble"></span>
-      </div>
-      <svg
-        class="waves"
-        xmlns="http://www.w3.org/2000/svg"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-        viewBox="0 24 150 28"
-        preserveAspectRatio="none"
-        shape-rendering="auto"
-      >
-        <defs>
-          <path
-            id="gentle-wave"
-            d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
-          />
-        </defs>
-        <g class="parallax">
-          <use xlink:href="#gentle-wave" x="48" y="0" />
-          <use xlink:href="#gentle-wave" x="48" y="3" />
-          <use xlink:href="#gentle-wave" x="48" y="5" />
-          <use xlink:href="#gentle-wave" x="48" y="7" />
-        </g>
-      </svg>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-8">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+    <footer class="bg-navy-950 text-paper motif-kawung pt-16 pb-24 lg:pb-8 text-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div>
-            <h3 class="font-bold text-base mb-3">
-              SD Mujahidin International Islamic School
-            </h3>
-            <p class="text-xs text-slate-500 leading-relaxed">
+            <div class="flex items-center gap-3 mb-5">
+              <img
+                src="sdiismujahidin.jpg"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+                class="w-11 h-11 rounded-lg object-cover"
+              />
+              <span class="font-display font-semibold text-base"
+                >SD Mujahidin</span
+              >
+            </div>
+            <p class="text-xs text-paper/70 leading-relaxed mb-3">
               Good in English, Good in Tahfidz. Your Bright Future Starts Here.
             </p>
-            <p class="text-xs text-slate-500">NPSN: 70052112</p>
+            <p class="text-xs text-paper/50">NPSN 70052112</p>
           </div>
-          <div>
-            <h4 class="font-bold mb-3 text-brand-500">Navigasi Utama</h4>
-            <ul class="space-y-2 text-xs text-slate-500">
+
+          <nav aria-label="Navigasi footer">
+            <h2 class="font-display text-sm font-semibold mb-3">Navigasi</h2>
+            <span class="rule-gold mb-5"></span>
+            <ul class="space-y-2.5 text-xs text-paper/70">
+              <li><a href="index.html" class="hover:text-gold-300">Beranda</a></li>
               <li>
-                <a href="index.html" class="hover:text-brand-500">Beranda</a>
+                <a href="sambutan.html" class="hover:text-gold-300">Sambutan</a>
               </li>
               <li>
-                <a href="sambutan.html" class="hover:text-brand-500"
-                  >Sambutan</a
+                <a href="visimisi.html" class="hover:text-gold-300"
+                  >Visi &amp; Misi</a
                 >
               </li>
               <li>
-                <a href="visimisi.html" class="hover:text-brand-500"
-                  >Visi & Misi</a
-                >
+                <a href="galeri.html" class="hover:text-gold-300">Galeri</a>
               </li>
               <li>
-                <a href="informasi-ppdb.html" class="hover:text-brand-500"
+                <a href="informasi-ppdb.html" class="hover:text-gold-300"
                   >Informasi PPDB</a
                 >
               </li>
             </ul>
-          </div>
+          </nav>
+
           <div>
-            <h4 class="font-bold mb-3 text-brand-500">Sosial Media</h4>
-            <ul class="space-y-2 text-xs text-slate-500">
+            <h2 class="font-display text-sm font-semibold mb-3">Sosial Media</h2>
+            <span class="rule-gold mb-5"></span>
+            <!-- TODO: ganti href="#" dengan URL akun resmi sekolah -->
+            <ul class="space-y-2.5 text-xs text-paper/70">
               <li>
-                <a href="#" class="hover:text-brand-500"
-                  ><i class="fa-brands fa-instagram"></i> Instagram</a
+                <a href="#" class="hover:text-gold-300"
+                  ><i class="fa-brands fa-instagram w-4" aria-hidden="true"></i>
+                  Instagram</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-brand-500"
-                  ><i class="fa-brands fa-facebook"></i> Facebook</a
+                <a href="#" class="hover:text-gold-300"
+                  ><i class="fa-brands fa-facebook w-4" aria-hidden="true"></i>
+                  Facebook</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-brand-500"
-                  ><i class="fa-brands fa-tiktok"></i> TikTok</a
+                <a href="#" class="hover:text-gold-300"
+                  ><i class="fa-brands fa-tiktok w-4" aria-hidden="true"></i>
+                  TikTok</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-brand-500"
-                  ><i class="fa-solid fa-at"></i> Threads</a
+                <a href="#" class="hover:text-gold-300"
+                  ><i class="fa-solid fa-at w-4" aria-hidden="true"></i>
+                  Threads</a
                 >
               </li>
             </ul>
           </div>
+
           <div>
-            <h4 class="font-bold mb-3 text-brand-500">Kontak Resmi</h4>
-            <ul class="space-y-2 text-xs text-slate-500 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-location-dot mt-0.5 text-brand-500"></i>
+            <h2 class="font-display text-sm font-semibold mb-3">Kontak</h2>
+            <span class="rule-gold mb-5"></span>
+            <ul class="space-y-2.5 text-xs text-paper/70 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <i
+                  class="fa-solid fa-location-dot mt-0.5 text-gold-500"
+                  aria-hidden="true"
+                ></i>
                 Jl Mataram Utara RT 03 RW 10, Banyuanyar, Surakarta.
               </li>
-              <li class="flex items-center gap-2">
-                <i class="fa-solid fa-phone text-brand-500"></i> (0271) 1234567
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-phone text-gold-500" aria-hidden="true"></i>
+                <!-- TODO: ganti dengan nomor telepon resmi -->
+                <a href="tel:+622711234567" class="hover:text-gold-300"
+                  >(0271) 1234567</a
+                >
               </li>
-              <li class="flex items-center gap-2">
-                <i class="fa-solid fa-envelope text-brand-500"></i>
-                info@sdmujahidin-ska.sch.id
+              <li class="flex items-center gap-2.5">
+                <i
+                  class="fa-solid fa-envelope text-gold-500"
+                  aria-hidden="true"
+                ></i>
+                <a
+                  href="mailto:info@sdmujahidin-ska.sch.id"
+                  class="hover:text-gold-300"
+                  >info@sdmujahidin-ska.sch.id</a
+                >
               </li>
             </ul>
           </div>
         </div>
+
         <div
-          class="border-t border-slate-200 dark:border-slate-800 pt-6 text-center text-xs text-slate-500"
+          class="border-t border-paper/15 pt-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/55"
         >
-          <p>
-            &copy; 2026 SD Mujahidin International Islamic School. All rights
-            reserved.
-          </p>
+          <p>&copy; 2026 SD Mujahidin International Islamic School.</p>
+          <p>Banyuanyar, Surakarta, Jawa Tengah</p>
         </div>
       </div>
     </footer>
 
+    <!-- Ajakan tetap terlihat di layar kecil -->
+    <div
+      class="lg:hidden fixed bottom-0 left-0 right-0 z-40 nav-blur px-4 py-3"
+    >
+      <!-- TODO: ganti nomor WhatsApp dengan nomor resmi sekolah -->
+      <a
+        href="https://wa.me/6280000000000?text=Halo%20Admin,%20saya%20ingin%20mendapatkan%20informasi%20lengkap%20PPDB%20SD%20Mujahidin"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-navy-700 text-paper text-sm font-semibold"
+        ><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+        Konsultasi PPDB via WhatsApp</a
+      >
+    </div>
+
     <button
       id="scrollTopBtn"
-      class="w-12 h-12 rounded-2xl bg-sky-500 text-white shadow-xl flex items-center justify-center hover:bg-sky-600 transition"
+      type="button"
+      aria-label="Kembali ke atas halaman"
+      title="Kembali ke atas halaman"
+      class="w-11 h-11 rounded-lg bg-navy-700 hover:bg-navy-900 text-paper flex items-center justify-center transition"
     >
-      <i class="fa-solid fa-arrow-up"></i>
+      <i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i>
     </button>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="script.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+      integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
   </body>
 </html>

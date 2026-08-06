@@ -1,49 +1,238 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+/* ==========================================================================
+   SD Mujahidin International Islamic School — Stylesheet kustom
+
+   Arah desain: "Lencana Sekolah, Bahasa Solo".
+   Warna diturunkan dari lencana sekolah (navy + bintang emas), bukan dari
+   palet bawaan Tailwind. Tekstur memakai motif kawung — batik khas Solo yang
+   geometrinya sejalan dengan ornamen Islam.
+
+   Font dimuat lewat <link> di <head> setiap halaman (bukan @import di sini)
+   agar tidak terjadi rantai request bertingkat yang memperlambat render.
+   ========================================================================== */
 
 :root {
-  --font-main: "Plus Jakarta Sans", sans-serif;
+  --navy-950: #071429;
+  --navy-900: #0b1f3f;
+  --navy-700: #16326b;
+  --navy-500: #2a4c8f;
+  --gold-600: #a8862f;
+  --gold-500: #c8a24a;
+  --gold-300: #e3cb8c;
+  --paper: #fbfaf7;
+  --ink: #14181f;
+
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-arabic: "Amiri", ui-serif, serif;
 }
 
 body {
-  font-family: var(--font-main);
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  color: var(--ink);
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
 }
 
-/* Glassmorphism & Modern Cards */
-.card-custom {
-  background: rgba(255, 255, 255, 0.85);
+.dark body {
+  background-color: var(--navy-950);
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   Aksesibilitas dasar
+   -------------------------------------------------------------------------- */
+
+/* Tautan lewati navigasi — hanya muncul saat difokuskan dengan keyboard */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 70;
+  padding: 0.75rem 1.25rem;
+  background: var(--navy-700);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 0 0 0.75rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Agar target lompatan tidak tertutup header yang fixed */
+#konten-utama {
+  scroll-margin-top: 5rem;
+}
+
+/* Indikator fokus yang jelas untuk pengguna keyboard */
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Cadangan bila Tailwind gagal dimuat (dipakai live region slider) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Bila AOS gagal dimuat, konten tidak boleh ikut tersembunyi selamanya */
+.no-aos [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Preloader & tampilnya konten
+   Keduanya digerakkan CSS, bukan JavaScript, supaya halaman tetap terbaca
+   walau script gagal dimuat. JS hanya mempercepat penutupan loader.
+   -------------------------------------------------------------------------- */
+
+#page-loader {
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+  /* Pengaman: apa pun yang terjadi pada JS, loader menutup sendiri setelah 6 detik */
+  animation: loader-failsafe 0.5s ease 6s forwards;
+}
+
+#page-loader.loader-done {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+#main-content {
+  opacity: 0;
+  animation: content-reveal 0.7s ease-out 0.35s forwards;
+}
+
+@keyframes content-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Permukaan & elemen bertanda
+   Satu tingkat elevasi saja. Blur hanya dipakai di navbar, tempat konten
+   benar-benar lewat di bawahnya.
+   -------------------------------------------------------------------------- */
+
+.surface {
+  background: #ffffff;
+  border: 1px solid rgba(20, 24, 31, 0.08);
+}
+
+.dark .surface {
+  background: rgba(11, 31, 63, 0.55);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-blur {
+  background: rgba(251, 250, 247, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-bottom: 1px solid rgba(20, 24, 31, 0.08);
 }
 
-.dark .card-custom {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(51, 65, 85, 0.8);
+.dark .nav-blur {
+  background: rgba(7, 20, 41, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Scrollbar Customization */
+/* Garis emas — penanda ritme antar bagian */
+.rule-gold {
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  background: var(--gold-500);
+}
+
+/* Tautan navigasi aktif ditandai garis emas, bukan sekadar warna */
+.nav-active {
+  position: relative;
+  color: var(--navy-700);
+  font-weight: 600;
+}
+.dark .nav-active {
+  color: var(--gold-300);
+}
+.nav-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5rem;
+  height: 2px;
+  background: var(--gold-500);
+}
+
+/* --------------------------------------------------------------------------
+   Motif kawung — batik Solo, dipakai sangat tipis sebagai tekstur latar
+   -------------------------------------------------------------------------- */
+
+.motif-kawung {
+  position: relative;
+  isolation: isolate;
+}
+
+.motif-kawung::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C8A24A' stroke-width='1.25'%3E%3Cellipse cx='16' cy='16' rx='9' ry='13'/%3E%3Cellipse cx='48' cy='48' rx='9' ry='13'/%3E%3Cellipse cx='48' cy='16' rx='13' ry='9'/%3E%3Cellipse cx='16' cy='48' rx='13' ry='9'/%3E%3C/g%3E%3Cg fill='%23C8A24A'%3E%3Ccircle cx='32' cy='32' r='1.4'/%3E%3Ccircle cx='0' cy='0' r='1.4'/%3E%3Ccircle cx='64' cy='0' r='1.4'/%3E%3Ccircle cx='0' cy='64' r='1.4'/%3E%3Ccircle cx='64' cy='64' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar
+   -------------------------------------------------------------------------- */
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: rgba(20, 24, 31, 0.05);
 }
 .dark ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: var(--navy-950);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(22, 50, 107, 0.3);
   border-radius: 4px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: rgba(200, 162, 74, 0.4);
 }
 
-/* Utility to hide scrollbars cleanly */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -52,142 +241,86 @@ body {
   scrollbar-width: none;
 }
 
-/* Animasi Bubble / Partikel Bergerak di Footer */
-.footer-bubbles {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
+/* --------------------------------------------------------------------------
+   Tombol kembali ke atas
+   Diangkat pada layar kecil agar tidak bertabrakan dengan tombol PPDB melekat.
+   -------------------------------------------------------------------------- */
 
-.footer-bubble {
-  position: absolute;
-  bottom: -20px;
-  background: rgba(14, 165, 233, 0.2);
-  border-radius: 50%;
-  animation: riseUp 8s infinite ease-in;
-}
-
-.footer-bubble:nth-child(1) {
-  width: 20px;
-  height: 20px;
-  left: 10%;
-  animation-duration: 6s;
-  animation-delay: 0s;
-}
-.footer-bubble:nth-child(2) {
-  width: 35px;
-  height: 35px;
-  left: 30%;
-  animation-duration: 9s;
-  animation-delay: 2s;
-}
-.footer-bubble:nth-child(3) {
-  width: 15px;
-  height: 15px;
-  left: 50%;
-  animation-duration: 5s;
-  animation-delay: 1s;
-}
-.footer-bubble:nth-child(4) {
-  width: 25px;
-  height: 25px;
-  left: 70%;
-  animation-duration: 7s;
-  animation-delay: 3s;
-}
-.footer-bubble:nth-child(5) {
-  width: 30px;
-  height: 30px;
-  left: 90%;
-  animation-duration: 10s;
-  animation-delay: 1.5s;
-}
-
-@keyframes riseUp {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(-250px) scale(1.2);
-    opacity: 0;
-  }
-}
-
-/* Waves Footer Animation */
-.waves {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 40px;
-  min-height: 40px;
-  max-height: 40px;
-  transform: rotate(180deg);
-}
-
-.parallax > use {
-  animation: move-wave 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
-}
-.parallax > use:nth-child(1) {
-  animation-delay: -2s;
-  animation-duration: 7s;
-  fill: rgba(14, 165, 233, 0.1);
-}
-.parallax > use:nth-child(2) {
-  animation-delay: -3s;
-  animation-duration: 10s;
-  fill: rgba(14, 165, 233, 0.2);
-}
-.parallax > use:nth-child(3) {
-  animation-delay: -4s;
-  animation-duration: 13s;
-  fill: rgba(14, 165, 233, 0.3);
-}
-.parallax > use:nth-child(4) {
-  animation-delay: -5s;
-  animation-duration: 20s;
-  fill: rgba(255, 255, 255, 0.05);
-}
-
-@keyframes move-wave {
-  0% {
-    transform: translate3d(-90px, 0, 0);
-  }
-  100% {
-    transform: translate3d(85px, 0, 0);
-  }
-}
-
-/* Scroll to Top Button */
 #scrollTopBtn {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 50;
+  bottom: 5.5rem;
+  right: 1.25rem;
+  z-index: 45;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s,
+    background-color 0.3s ease;
 }
 #scrollTopBtn.show {
   opacity: 1;
   visibility: visible;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0s,
+    background-color 0.3s ease;
 }
 
-/* Slider Manual / Otomatis Utilities */
-.slide-item {
-  display: none;
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out;
+@media (min-width: 768px) {
+  #scrollTopBtn {
+    bottom: 2rem;
+    right: 2rem;
+  }
 }
-.slide-item.active {
-  display: block;
+
+/* --------------------------------------------------------------------------
+   Slider
+   Memakai opacity + visibility, BUKAN display:none. Perubahan display
+   membatalkan transisi sehingga efek fade tidak pernah terlihat.
+   -------------------------------------------------------------------------- */
+
+.slide-item,
+.video-slide-item {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.7s ease-in-out,
+    visibility 0s linear 0.7s;
+}
+
+.slide-item.active,
+.video-slide-item.active {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.7s ease-in-out,
+    visibility 0s linear 0s;
+}
+
+/* --------------------------------------------------------------------------
+   Hormati preferensi "kurangi animasi" pada sistem operasi pengguna
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  #main-content {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

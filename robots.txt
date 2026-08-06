@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Ganti domain di bawah bila alamat resmi sekolah berbeda
+Sitemap: https://sdmujahidin-ska.sch.id/sitemap.xml

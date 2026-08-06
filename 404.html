@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halaman Tidak Ditemukan - SD Mujahidin Surakarta</title>
+    <meta name="description" content="Halaman yang Anda cari tidak ditemukan." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B1F3F" />
+
+    <link rel="icon" href="sdiismujahidin.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="sdiismujahidin.jpg" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (
+            t === "dark" ||
+            (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    />
+
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                500: "#2A4C8F",
+                700: "#16326B",
+                900: "#0B1F3F",
+                950: "#071429",
+              },
+              gold: { 300: "#E3CB8C", 500: "#C8A24A", 600: "#A8862F" },
+              paper: "#FBFAF7",
+              ink: "#14181F",
+            },
+            fontFamily: {
+              sans: [
+                '"Plus Jakarta Sans"',
+                "ui-sans-serif",
+                "system-ui",
+                "sans-serif",
+              ],
+              display: ["Fraunces", "ui-serif", "Georgia", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-navy-950 text-paper">
+    <main
+      class="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24 motif-kawung"
+    >
+      <div class="max-w-lg text-center">
+        <img
+          src="sdiismujahidin.jpg"
+          alt="Logo SD Mujahidin International Islamic School"
+          width="64"
+          height="64"
+          decoding="async"
+          class="w-16 h-16 rounded-xl object-cover mx-auto mb-8"
+        />
+        <p
+          class="text-xs uppercase tracking-[0.25em] font-semibold text-gold-300 mb-5"
+        >
+          Kesalahan 404
+        </p>
+        <h1
+          class="font-display text-3xl sm:text-4xl font-semibold tracking-tight mb-5"
+        >
+          Halaman tidak ditemukan
+        </h1>
+        <p class="text-sm text-paper/70 leading-relaxed mb-9">
+          Halaman yang Anda cari tidak tersedia atau alamatnya sudah berubah.
+          Silakan kembali ke beranda, atau hubungi kami bila memerlukan bantuan.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-navy-950 font-semibold text-sm transition"
+            >Kembali ke beranda</a
+          >
+          <a
+            href="kontak.html"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-paper/30 hover:bg-paper/10 text-paper font-semibold text-sm transition"
+            >Hubungi sekolah</a
+          >
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
